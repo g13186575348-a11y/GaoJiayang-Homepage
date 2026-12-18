@@ -30,8 +30,11 @@ a{color:inherit; text-decoration:none}
 button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; min-height:2.25rem}
 
 /* ---------- 背景层：Veylune · 叠岚五层视差壁纸（程序生成，零外部素材） ---------- */
-#bg{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;background:var(--bg)}
-.vey-layer{position:absolute;will-change:transform;pointer-events:none}
+#bg{position:fixed;left:0;top:0;width:100vw;height:100dvh;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+/* 每层图 = 页面 1.5 倍（150%×150%）居中铺放，四边各留 25% 滑动空间。
+   盒子只由 CSS 百分比决定、JS 不写像素尺寸：面板/窗口任意变宽变窄时盒子立刻跟随铺满，
+   位图未重绘前也只是被拉伸到盒子大小，永不露空栏、永不出现硬边。 */
+.vey-layer{position:absolute;width:150%;height:150%;left:-25%;top:-25%;max-width:none;max-height:none;will-change:transform;pointer-events:none}
 .vey-layer[data-d="0"]{transform:translate3d(calc(var(--vx,0px)*.065),calc(var(--vy,0px)*.065),0)}
 .vey-layer[data-d="1"]{transform:translate3d(calc(var(--vx,0px)*.24),calc(var(--vy,0px)*.24),0)}
 .vey-layer[data-d="2"]{transform:translate3d(calc(var(--vx,0px)*.45),calc(var(--vy,0px)*.45),0)}
@@ -226,6 +229,7 @@ footer{position:relative;z-index:3;max-width:1120px;margin:0 auto;padding:90px 2
 .lens-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
 .lens-scroll{position:absolute;left:0;top:0;will-change:transform}
 #lens #bg,#lens #glow,#lens nav,#lens #overlay{position:absolute}
+#lens #bg{width:100%;height:100%}
 #lens .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
 #lens::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;
   background:
@@ -313,7 +317,7 @@ footer{position:relative;z-index:3;max-width:1120px;margin:0 auto;padding:90px 2
     <p class="rv" style="margin:16px 0 0;font-size:12.5px;color:var(--ink3);letter-spacing:.12em">背景为自研视差壁纸 Veylune · 叠岚「<span id="veySceneName">月汀松影</span>」：移动指针或触摸滑动，五层山岚随之错动，滚动时层间亦有位移。拖动液态玻璃放大镜可放大任意位置；点击背景产生涟漪。</p>
     <div class="stats">
       <div class="glass stat rv"><div class="v">2021</div><div class="k">开始自学编程</div></div>
-      <div class="glass stat rv"><div class="v">8<i>项</i></div><div class="k">精选作品</div></div>
+      <div class="glass stat rv"><div class="v">7<i>项</i></div><div class="k">精选作品</div></div>
       <div class="glass stat rv"><div class="v">11<i>个视角</i></div><div class="k">青岛胶州校区三维场景</div></div>
       <div class="glass stat rv"><div class="v">4<i>端</i></div><div class="k">桌面 · 移动 · 网页 · 系统实验</div></div>
     </div>
@@ -322,7 +326,7 @@ footer{position:relative;z-index:3;max-width:1120px;margin:0 auto;padding:90px 2
   <!-- 精选作品 -->
   <section id="works">
     <div class="sec-head rv"><span class="no">01</span><h2>精选作品</h2>
-      <p>八项代表性作品，覆盖生产力工具、影像创作、系统软件、视差壁纸、交互硬件与三维场景。每项均标注类别、核心功能与当前状态。</p></div>
+      <p>七项代表性作品，覆盖生产力工具、系统软件、视差壁纸、交互硬件与三维场景。每项均标注类别、核心功能与当前状态。</p></div>
     <div class="rule rv"></div>
     <div class="grid" id="workGrid"></div>
   </section>
@@ -447,15 +451,11 @@ var works = [
  {cat:"三维场景", color:"var(--yellow)", name:"青岛胶州校区 3D", sub:"数字校园",
   desc:"青岛胶州校区的三维数字校园场景，提供十一个预设视角并支持自由漫游，另有覆雪与飘雪的雪景版本。",
   func:"十一个预设视角；自由漫游；雪景版本（覆雪、飘雪）",
-  status:"已上线社团站首页轮播", detail:"场景以单文件网页形式交付，南校门、教学楼与图书馆等建筑按实景建模。雪景版本在原场景基础上增加覆雪、飘雪与落叶枝干效果。作品已登上社团网站首页轮播，标注为社团成员作品。"},
- {cat:"影像应用", color:"#ff7ab8", name:"DayLens", sub:"重明鸟",
-  desc:"CCD 模拟相机应用，以真实相机形制为界面参照，复现 CCD 成像的抬亮、油润与中性色调特征。",
-  func:"横屏相机形制界面；CCD 成像风格模拟；画幅切换",
-  status:"实验阶段", detail:"应用源于对 CCD 相机成像风格的研究：整体抬亮、质感油润、色调不偏暖。界面按真实相机机身逻辑组织，切换画幅即切换取景界面，成片观感以真机实拍验证为准。"}
+  status:"已上线社团站首页轮播", detail:"场景以单文件网页形式交付，南校门、教学楼与图书馆等建筑按实景建模。雪景版本在原场景基础上增加覆雪、飘雪与落叶枝干效果。作品已登上社团网站首页轮播，标注为社团成员作品。"}
 ];
 var interests = [
  {name:"软件开发与产品构建", color:"var(--blue)", focus:"产品构想的完整落地路径：需求定义、界面设计、功能实现与真机验证。", gain:"自 2021 年自学编程，作品覆盖办公、剪辑、系统与跨设备工具等多个类别。"},
- {name:"摄影与影像创作", color:"var(--red)", focus:"构图、明暗控制与 CCD 成像风格，关注器材特性与样片表现之间的对应关系。", gain:"长期收藏研究 CCD 相机与样片，并延伸为自研 CCD 模拟相机 DayLens。"},
+ {name:"摄影与影像创作", color:"var(--red)", focus:"构图、明暗控制与 CCD 成像风格，关注器材特性与样片表现之间的对应关系。", gain:"长期收藏研究 CCD 相机与样片，关注其成像风格与器材特性之间的对应关系。"},
  {name:"书法与书写工具", color:"var(--yellow)", focus:"汉字结构、笔法秩序，以及钢笔、纸张等书写工具的质感差异。", gain:"以书写工具与纸张的实际使用体验为研究对象，关注工具对书写结果的影响。"},
  {name:"界面与工业设计", color:"var(--violet)", focus:"界面层级、材质表现与产品形态，关注功能秩序与视觉识别之间的平衡。", gain:"自创并定名「多彩包豪斯（Chromatic Bauhaus）」设计语言，并应用于全部自研软件的界面体系。"},
  {name:"消费电子与操作系统", color:"var(--teal)", focus:"芯片、移动操作系统与跨设备协同，关注硬件能力与系统机制的实际边界。", gain:"长期进行多平台设备的真机测试与系统验证，涵盖桌面、移动与自研系统实验。"},
@@ -522,7 +522,8 @@ var secIO=new IntersectionObserver(function(es){
 });
 
 /* ---------- 背景：Veylune · 叠岚五层视差壁纸 ----------
-   机制与叠岚 Web 版同源：五层景深 .065/.24/.45/.71/1.0，最大行程=短边×10.5%×75%，
+   每层图做成页面 1.5 倍（150%×150%）居中，四边各留 25% 滑动空间，图面画满整块画布；
+   五层景深 .065/.24/.45/.71/1.0，行程上限为宽/高各 16%×75%=12%，远小于 25% 余量，永不露边。
    临界阻尼弹簧 ω=16，收敛即停 rAF（空闲零重绘）。画面程序生成，零外部素材：
    深色「月汀松影」(Moonfjord)、浅色「风车花田」(Meadow)，均为叠岚原创场景。 */
 var glow=document.getElementById("glow");
@@ -540,8 +541,10 @@ function veyLerp(a,b,t){return a+(b-a)*t;}
 function veyHexA(hex,a){var n=parseInt(hex.slice(1),16);
   return "rgba("+(n>>16&255)+","+(n>>8&255)+","+(n&255)+","+a+")";}
 
-function veyPaint(cv,sc,layer,W,H,pad){
-  var x=cv.getContext("2d"),u=Math.min(W,H),L=-pad-2,R=W+pad+2,B=H+pad+2;
+function veyPaint(cv,sc,layer,W,H,padX,padY){
+  /* 坐标系以页面左上角为原点，画布为页面 1.5 倍：四边各多出 padX=.25W / padY=.25H，
+     所有图面（天幕、山脊、散布元素、前景）一律画满 L..R / T..B 整块，滑动时露出的余量也是完整画面 */
+  var x=cv.getContext("2d"),u=Math.min(W,H),L=-padX-2,R=W+padX+2,T=-padY-2,B=H+padY+2;
   var RND=veyRng(2749+37*sc.i+layer),rnd=function(){return RND();};
   function wash(y1,y2,cols){var g=x.createLinearGradient(0,y1,0,y2);
     cols.forEach(function(c,i){g.addColorStop(i/(cols.length-1),c);});return g;}
@@ -551,14 +554,14 @@ function veyPaint(cv,sc,layer,W,H,pad){
     x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
   function ridge(levels,top,bot,rough){var ph=rnd()*9;x.beginPath();
     for(var i=0;i<=220;i++){var px=L+(R-L)*i/220,
-      t=veyClamp(px/W,0,.9999)*(levels.length-1),k=Math.floor(t),
+      t=veyClamp((px-L)/(R-L),0,.9999)*(levels.length-1),k=Math.floor(t),
       base=veyLerp(levels[k],levels[k+1],t-k),
       n=Math.sin(47*t+ph)*.31+Math.sin(13*t+ph)*.62+rnd()*.45,
       py=base*H+rough*u*n;if(i)x.lineTo(px,py);else x.moveTo(px,py);}
     x.lineTo(R,B);x.lineTo(L,B);x.closePath();
     x.fillStyle=wash(Math.min.apply(null,levels)*H,(Math.max.apply(null,levels)+.1)*H,[top,bot]);x.fill();}
   function birds(n,col){x.strokeStyle=veyHexA(col,.75);x.lineWidth=Math.max(1,.0016*u);x.lineCap="round";
-    for(var i=0;i<n;i++){var bx=rnd()*W,by=H*(.18+rnd()*.3),s=u*(.008+rnd()*.012);
+    for(var i=0;i<n;i++){var bx=L+rnd()*(R-L),by=H*(.18+rnd()*.3),s=u*(.008+rnd()*.012);
       x.beginPath();x.moveTo(bx-s,by);x.quadraticCurveTo(bx-s*.4,by-s*.7,bx,by);
       x.quadraticCurveTo(bx+s*.4,by-s*.7,bx+s,by);x.stroke();}}
   function pine(px,py,s,col){fill(col);x.fillRect(px-s*.03,py-s*.22,s*.06,s*.22);
@@ -567,7 +570,7 @@ function veyPaint(cv,sc,layer,W,H,pad){
   function roundTree(px,py,s,col){fill(col);x.fillRect(px-s*.025,py-s*.4,s*.05,s*.4);
     for(var k=0;k<5;k++){x.beginPath();
       x.arc(px+(rnd()-.5)*s*.5,py-s*(.48+rnd()*.3),s*(.16+rnd()*.14),0,7);x.fill();}}
-  function fireflies(n){for(var i=0;i<n;i++){var px=rnd()*W,py=H*(.55+rnd()*.4),r=u*(.0015+rnd()*.003);
+  function fireflies(n){for(var i=0;i<n;i++){var px=L+rnd()*(R-L),py=H*.55+rnd()*(B-H*.55),r=u*(.0015+rnd()*.003);
     halo(px,py,r*7,"#ffe9a0",.5);fill("#fff3b8",.95);x.beginPath();x.arc(px,py,r,0,7);x.fill();}}
   function water(y,col){x.fillStyle=wash(y,B,[veyHexA(col,.92),veyHexA(sc.c[3],.98)]);
     x.fillRect(L,y,R-L,B-y);
@@ -579,9 +582,9 @@ function veyPaint(cv,sc,layer,W,H,pad){
       x.beginPath();x.moveTo(px,py);x.lineTo(px+w,py);x.stroke();}}
 
   if(layer===0){ /* 天幕、星、天体、薄云 */
-    x.fillStyle=wash(-pad,H*.66,sc.sky);x.fillRect(L,L,R-L,B-L);
+    x.fillStyle=wash(T,H*.66,sc.sky);x.fillRect(L,T,R-L,B-T);
     var i,px,py,r;
-    for(i=0;i<sc.stars;i++){px=rnd()*W;py=rnd()*H*.44;r=(.00045+.00135*rnd())*u;
+    for(i=0;i<sc.stars;i++){px=L+rnd()*(R-L);py=T+rnd()*(H*.44-T);r=(.00045+.00135*rnd())*u;
       fill("#fff7d5",.2+rnd()*.75);x.beginPath();x.arc(px,py,r,0,7);x.fill();
       if(i%31===0)halo(px,py,r*9,"#ffeac4",.4);}
     var sx=sc.sun[0]*W,sy=sc.sun[1]*H,sr=sc.sun[2]*u;
@@ -590,7 +593,7 @@ function veyPaint(cv,sc,layer,W,H,pad){
     [1.24,1.4].forEach(function(k){x.beginPath();x.arc(sx,sy,sr*k,0,7);x.stroke();});
     x.fillStyle=wash(sy-sr,sy+sr,["#ffffe7",sc.sun[3]]);
     x.beginPath();x.arc(sx,sy,sr,0,7);x.fill();
-    for(i=0;i<24;i++){px=rnd()*W;var cy=H*(.26+rnd()*.24),span=u*(.07+rnd()*.29),ht=u*(.002+rnd()*.014);
+    for(i=0;i<24;i++){px=L+rnd()*(R-L);var cy=H*(.26+rnd()*.24),span=u*(.07+rnd()*.29),ht=u*(.002+rnd()*.014);
       fill("#fff1cf",.08+rnd()*.2);x.beginPath();x.moveTo(px-span,cy);
       x.quadraticCurveTo(px-span*.2,cy-ht,px,cy-ht*.6);
       x.quadraticCurveTo(px+span*.08,cy-2*ht,px+span,cy);x.closePath();x.fill();}
@@ -601,55 +604,72 @@ function veyPaint(cv,sc,layer,W,H,pad){
   if(layer===2){
     if(sc.kind==="lake"){ ridge([.6,.55,.63,.57,.62],sc.c[1],sc.c[2],.01);water(H*.66,sc.c[1]); }
     else{ ridge([.62,.55,.65,.57,.63],sc.c[1],sc.c[2],.014);
-      for(var j=0;j<46;j++)roundTree(L+rnd()*(R-L),H*(.66+rnd()*.2),u*(.05+rnd()*.09),sc.c[2]);
-      for(j=0;j<260;j++){fill(["#ffd8e8","#fff3a0","#ffffff","#ffb8d0"][j%4],.85);
-        x.beginPath();x.arc(rnd()*W,H*(.74+rnd()*.24),u*.0035,0,7);x.fill();} }
+      for(var j=0;j<64;j++)roundTree(L+rnd()*(R-L),H*(.64+rnd()*.34),u*(.05+rnd()*.09),sc.c[2]);
+      for(j=0;j<360;j++){fill(["#ffd8e8","#fff3a0","#ffffff","#ffb8d0"][j%4],.85);
+        x.beginPath();x.arc(L+rnd()*(R-L),H*(.72+rnd()*.5),u*.0035,0,7);x.fill();} }
     return;
   }
   if(layer===3){
     if(sc.kind==="lake"){ ridge([.86,.8,.9,.82,.88],sc.c[2],sc.c[3],.012);
-      for(var a=0;a<20;a++)pine(L+rnd()*(R-L),H*(.88+rnd()*.1),u*(.08+rnd()*.12),sc.c[3]); }
+      for(var a=0;a<28;a++)pine(L+rnd()*(R-L),H*(.86+rnd()*.36),u*(.08+rnd()*.12),sc.c[3]); }
     else{ ridge([.82,.75,.86,.77,.84],sc.c[2],sc.c[3],.014);
-      for(var b=0;b<30;b++)roundTree(L+rnd()*(R-L),H*(.86+rnd()*.12),u*(.09+rnd()*.13),sc.c[3]); }
+      for(var b=0;b<42;b++)roundTree(L+rnd()*(R-L),H*(.84+rnd()*.38),u*(.09+rnd()*.13),sc.c[3]); }
     return;
   }
   /* 前景主体 */
   var col=sc.c[3];
-  if(sc.motif==="pine"){ pine(W*.1,B,u*.62,col);pine(W*.93,B,u*.5,col);pine(W*.84,B,u*.34,col);fireflies(26); }
+  if(sc.motif==="pine"){ pine(W*.1,B,u*.8,col);pine(W*.93,B,u*.64,col);pine(W*.84,B,u*.44,col);fireflies(34); }
   else{ /* 风车 */
     var wx=W*.78,wy=H*.52;fill(col);
-    x.beginPath();x.moveTo(wx-u*.05,B);x.lineTo(wx-u*.022,wy);x.lineTo(wx+u*.022,wy);
-    x.lineTo(wx+u*.05,B);x.closePath();x.fill();
-    x.strokeStyle=col;x.lineWidth=u*.014;x.lineCap="round";
+    x.beginPath();x.moveTo(wx-u*.055,B);x.lineTo(wx-u*.022,wy);x.lineTo(wx+u*.022,wy);
+    x.lineTo(wx+u*.055,B);x.closePath();x.fill();
+    x.strokeStyle=col;x.lineWidth=u*.011;x.lineCap="round";
     for(var k=0;k<4;k++){var ang=k*Math.PI/2+.6;
-      x.beginPath();x.moveTo(wx,wy);x.lineTo(wx+Math.cos(ang)*u*.17,wy+Math.sin(ang)*u*.17);x.stroke();
-      fill(col);x.save();x.translate(wx+Math.cos(ang)*u*.13,wy+Math.sin(ang)*u*.13);x.rotate(ang);
-      x.fillRect(0,-u*.028,u*.075,u*.056);x.restore();}
-    roundTree(W*.12,B,u*.4,col);
+      x.beginPath();x.moveTo(wx,wy);x.lineTo(wx+Math.cos(ang)*u*.15,wy+Math.sin(ang)*u*.15);x.stroke();
+      fill(col);x.save();x.translate(wx+Math.cos(ang)*u*.115,wy+Math.sin(ang)*u*.115);x.rotate(ang);
+      x.fillRect(0,-u*.021,u*.062,u*.042);x.restore();}
+    roundTree(W*.12,B,u*.56,col);
   }
 }
 
-var veyLayers=[].slice.call(document.getElementById("bg").querySelectorAll(".vey-layer"));
+var veyBg=document.getElementById("bg");
+var veyLayers=[].slice.call(veyBg.querySelectorAll(".vey-layer"));
 var veyLight=window.matchMedia("(prefers-color-scheme: light)");
+var veyPaintedW=0,veyPaintedH=0;
 function veyRender(){
-  var W=innerWidth,H=innerHeight,pad=Math.ceil(Math.min(W,H)*.105)+4;
-  var dpr=veyClamp(window.devicePixelRatio||1,1,1.75);
+  /* 以背景层真实渲染尺寸为基准（不是 innerWidth 的某一时刻读数）：
+     盒子由 CSS 固定为 150%×150%、left/top:-25% 居中，JS 只按 1.5 倍重绘位图，
+     绝不写像素宽高/偏移——面板变宽时盒子先铺满，位图随后跟上，不露边。 */
+  var W=veyBg.clientWidth||innerWidth,H=veyBg.clientHeight||innerHeight;
+  if(!W||!H)return;
+  var padX=W*.25,padY=H*.25;
+  var dpr=veyClamp(window.devicePixelRatio||1,1,W*H>1400000?1.25:1.75);
   var sc=veyLight.matches?VEY_SCENES.light:VEY_SCENES.dark;
   var nameEl=document.getElementById("veySceneName");
   if(nameEl)nameEl.textContent=veyLight.matches?"风车花田":"月汀松影";
   veyLayers.forEach(function(cv,i){
-    cv.width=Math.round((W+2*pad)*dpr);cv.height=Math.round((H+2*pad)*dpr);
-    cv.style.width=(W+2*pad)+"px";cv.style.height=(H+2*pad)+"px";
-    cv.style.left=-pad+"px";cv.style.top=-pad+"px";
-    var ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,pad*dpr,pad*dpr);
-    veyPaint(cv,sc,i,W,H,pad);
+    cv.removeAttribute("style");
+    cv.width=Math.round(W*1.5*dpr);cv.height=Math.round(H*1.5*dpr);
+    var ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,padX*dpr,padY*dpr);
+    veyPaint(cv,sc,i,W,H,padX,padY);
   });
+  veyPaintedW=W;veyPaintedH=H;
   if(syncLensBitmaps)syncLensBitmaps();
 }
 veyRender();
+/* 面板展开动画/窗口变化后布局才稳定：下一帧与稍后再各校准一次（尺寸没变则跳过） */
+function veyRenderIfStale(){
+  if(Math.abs((veyBg.clientWidth||0)-veyPaintedW)>1||Math.abs((veyBg.clientHeight||0)-veyPaintedH)>1)veyRender();
+}
+requestAnimationFrame(veyRenderIfStale);
+setTimeout(veyRenderIfStale,350);
 if(veyLight.addEventListener)veyLight.addEventListener("change",veyRender);
 var veyResizeT=0;
-addEventListener("resize",function(){clearTimeout(veyResizeT);veyResizeT=setTimeout(veyRender,150);});
+function veyScheduleRender(){clearTimeout(veyResizeT);veyResizeT=setTimeout(veyRender,120);}
+addEventListener("resize",veyScheduleRender);
+addEventListener("orientationchange",veyScheduleRender);
+if(window.visualViewport)visualViewport.addEventListener("resize",veyScheduleRender);
+if(window.ResizeObserver)new ResizeObserver(veyScheduleRender).observe(veyBg);
 
 /* 临界阻尼弹簧（叠岚同款解析解）；指针 + 滚动共同驱动目标位 */
 function VeySpring(){this.p=0;this.t=0;this.v=0;}
@@ -662,9 +682,10 @@ VeySpring.prototype.step=function(s){if(!this.moving())return;
 var veySX=new VeySpring(),veySY=new VeySpring();
 var veyBase={x:0,y:0},veyScrollP=0,veyRaf=0,veyLastT=0;
 function veyApply(){
-  var travel=Math.min(innerWidth,innerHeight)*.105;
-  root.style.setProperty("--vx",(-veySX.p*travel).toFixed(2)+"px");
-  root.style.setProperty("--vy",(-veySY.p*travel).toFixed(2)+"px");
+  veyRenderIfStale();
+  /* 行程上限：弹簧 p 最大 .75 × 16% = 页面宽/高的 12%，小于每层 25% 的余量，滑动到头也不露边 */
+  root.style.setProperty("--vx",(-veySX.p*innerWidth*.16).toFixed(2)+"px");
+  root.style.setProperty("--vy",(-veySY.p*innerHeight*.16).toFixed(2)+"px");
   root.style.setProperty("--px",(veySX.p*-22).toFixed(1)+"px");
   root.style.setProperty("--py",(veySY.p*-16).toFixed(1)+"px");
 }
@@ -768,6 +789,7 @@ lens.appendChild(world);
 var cloneLayers=lens.querySelectorAll(".vey-layer");
 syncLensBitmaps=function(){
   cloneLayers.forEach(function(c,i){var o=veyLayers[i];if(!o)return;
+    c.removeAttribute("style"); /* 克隆层同样只靠 CSS 150%/-25% 定位，与下层同基准 */
     c.width=o.width;c.height=o.height;
     c.getContext("2d").drawImage(o,0,0);});
 };
