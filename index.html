@@ -317,7 +317,7 @@ footer{position:relative;z-index:3;max-width:1120px;margin:0 auto;padding:90px 2
     <p class="rv" style="margin:16px 0 0;font-size:12.5px;color:var(--ink3);letter-spacing:.12em">背景为自研视差壁纸 Veylune · 叠岚「<span id="veySceneName">月汀松影</span>」：移动指针或触摸滑动，五层山岚随之错动，滚动时层间亦有位移。拖动液态玻璃放大镜可放大任意位置；点击背景产生涟漪。</p>
     <div class="stats">
       <div class="glass stat rv"><div class="v">2021</div><div class="k">开始自学编程</div></div>
-      <div class="glass stat rv"><div class="v">7<i>项</i></div><div class="k">精选作品</div></div>
+      <div class="glass stat rv"><div class="v">8<i>项</i></div><div class="k">精选作品</div></div>
       <div class="glass stat rv"><div class="v">11<i>个视角</i></div><div class="k">青岛胶州校区三维场景</div></div>
       <div class="glass stat rv"><div class="v">4<i>端</i></div><div class="k">桌面 · 移动 · 网页 · 系统实验</div></div>
     </div>
@@ -326,7 +326,7 @@ footer{position:relative;z-index:3;max-width:1120px;margin:0 auto;padding:90px 2
   <!-- 精选作品 -->
   <section id="works">
     <div class="sec-head rv"><span class="no">01</span><h2>精选作品</h2>
-      <p>七项代表性作品，覆盖生产力工具、系统软件、视差壁纸、交互硬件与三维场景。每项均标注类别、核心功能与当前状态。</p></div>
+      <p>八项代表性作品，覆盖生产力工具、系统软件、视差壁纸、交互硬件与三维场景。每项均标注类别、核心功能与当前状态。</p></div>
     <div class="rule rv"></div>
     <div class="grid" id="workGrid"></div>
   </section>
@@ -451,7 +451,12 @@ var works = [
  {cat:"三维场景", color:"var(--yellow)", name:"青岛胶州校区 3D", sub:"数字校园",
   desc:"青岛胶州校区的三维数字校园场景，提供十一个预设视角并支持自由漫游，另有覆雪与飘雪的雪景版本。",
   func:"十一个预设视角；自由漫游；雪景版本（覆雪、飘雪）",
-  status:"已上线社团站首页轮播", detail:"场景以单文件网页形式交付，南校门、教学楼与图书馆等建筑按实景建模。雪景版本在原场景基础上增加覆雪、飘雪与落叶枝干效果。作品已登上社团网站首页轮播，标注为社团成员作品。"}
+  status:"已上线社团站首页轮播", detail:"场景以单文件网页形式交付，南校门、教学楼与图书馆等建筑按实景建模。雪景版本在原场景基础上增加覆雪、飘雪与落叶枝干效果。作品已登上社团网站首页轮播，标注为社团成员作品。"},
+ {cat:"三维城市", color:"var(--blue)", name:"天工开物城", sub:"可漫游 3D 城市",
+  desc:"以璇玑转盘广场为中心的可漫游三维城市：十五座作品地标建筑环绕广场排布，支持自由漫游与步行模式，四季与昼夜可任意组合切换，单文件零外链、断网可开。",
+  func:"璇玑转盘广场；十五座作品地标；自由漫游 / 步行模式；四季昼夜组合",
+  status:"已上线，可在线漫游", link:"http://192.144.153.197/tiangong/",
+  detail:"天工开物城将全部作品做成一座可进入的三维城市：中央是璇玑转盘广场，办公、剪辑、系统、壁纸等十五座地标建筑按作品排布，点选建筑查看介绍。场景支持预设视角、自由漫游与步行模式，四季与昼夜共十六种组合，水面为真实反射。整座城市为单文件网页，资源全部内嵌，断网亦可打开。"}
 ];
 var interests = [
  {name:"软件开发与产品构建", color:"var(--blue)", focus:"产品构想的完整落地路径：需求定义、界面设计、功能实现与真机验证。", gain:"自 2021 年自学编程，作品覆盖办公、剪辑、系统与跨设备工具等多个类别。"},
@@ -474,7 +479,7 @@ works.forEach(function(w,i){
     '<p class="desc">'+esc(w.desc)+'</p>'+
     '<dl class="fields"><div><dt>核心功能</dt><dd>'+esc(w.func)+'</dd></div>'+
     '<div><dt>状态</dt><dd><span class="status">'+esc(w.status)+'</span></dd></div></dl>'+
-    '<div class="more">查看详情</div></button>');
+    '<div class="more">'+(w.link?'查看详情 · 可在线打开':'查看详情')+'</div></button>');
   card.addEventListener("click",function(){openModal(w);});
   workGrid.appendChild(card);
 });
@@ -494,7 +499,8 @@ function openModal(w){
   document.getElementById("modalFields").innerHTML=
     '<div><dt>类别</dt><dd>'+esc(w.cat)+'</dd></div>'+
     '<div><dt>核心功能</dt><dd>'+esc(w.func)+'</dd></div>'+
-    '<div><dt>状态</dt><dd><span class="status">'+esc(w.status)+'</span></dd></div>';
+    '<div><dt>状态</dt><dd><span class="status">'+esc(w.status)+'</span></dd></div>'+
+    (w.link?'<div><dt>在线体验</dt><dd><a href="'+esc(w.link)+'" target="_blank" rel="noopener">打开作品 →</a></dd></div>':'');
   overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");
 }
 function closeModal(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");}
